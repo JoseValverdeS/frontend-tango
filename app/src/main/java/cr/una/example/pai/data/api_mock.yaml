@@ -1,0 +1,67 @@
+openapi: 3.0.3
+info:
+  title: PAI API Simulada
+  version: 1.0.0
+paths:
+  /login:
+    post:
+      summary: Inicio de sesión
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                password:
+                  type: string
+      responses:
+        '200':
+          description: Login exitoso
+          content:
+            application/json:
+              example:
+                token: "abc123token"
+                user:
+                  nombre: "Jerry Solera"
+                  email: "jerry@example.com"
+        '401':
+          description: Credenciales inválidas
+          content:
+            application/json:
+              example:
+                error: "Usuario o contraseña incorrectos"
+
+  /register:
+    post:
+      summary: Registro de usuario completo
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                nombre:
+                  type: string
+                email:
+                  type: string
+                carrera:
+                  type: string
+                ano:
+                  type: integer
+                universidad:
+                  type: string
+                password:
+                  type: string
+                acceptedTerms:
+                  type: boolean
+      responses:
+        '201':
+          description: Usuario registrado exitosamente
+          content:
+            application/json:
+              example:
+                message: "Registro exitoso"

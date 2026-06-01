@@ -1,0 +1,962 @@
+{
+  "info": {
+    "name": "Backend Tango API",
+    "_postman_id": "c0a3e9ec-2ab7-4a0e-a1d8-3e6a6a5f7c2c",
+    "description": "Colección completa para interactuar con el backend de planificación académica y manejar el flujo JWT.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{accessToken}}",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "Ping",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}{{apiBasePath}}/ping"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Auth",
+      "description": "Endpoints de autenticación y manejo de tokens JWT.",
+      "item": [
+        {
+          "name": "Login",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"email\": \"{{authEmail}}\",\n    \"password\": \"{{authPassword}}\"\n}"
+            },
+            "url": "{{baseUrl}}{{apiBasePath}}/auth/login"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "  const jsonData = pm.response.json();",
+                  "  if (jsonData.accessToken) { pm.environment.set(\"accessToken\", jsonData.accessToken); }",
+                  "  if (jsonData.refreshToken) { pm.environment.set(\"refreshToken\", jsonData.refreshToken); }",
+                  "  if (jsonData.accessTokenExpiresIn) { pm.environment.set(\"accessTokenExpiresIn\", jsonData.accessTokenExpiresIn); }",
+                  "  if (jsonData.refreshTokenExpiresIn) { pm.environment.set(\"refreshTokenExpiresIn\", jsonData.refreshTokenExpiresIn); }",
+                  "  const refreshHeader = pm.response.headers.get(\"X-Refresh-Token\");",
+                  "  if (refreshHeader) { pm.environment.set(\"refreshTokenHeader\", refreshHeader); }",
+                  "  pm.test(\"Tokens actualizados\", function () { pm.expect(pm.environment.get(\"accessToken\")).to.exist; });",
+                  "} else {",
+                  "  pm.test(\"Error al autenticar\", function () { pm.expect.fail('Respuesta no exitosa'); });",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Refresh Token",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"refreshToken\": \"{{refreshToken}}\"\n}"
+            },
+            "url": "{{baseUrl}}{{apiBasePath}}/auth/refresh"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "  const jsonData = pm.response.json();",
+                  "  if (jsonData.accessToken) { pm.environment.set(\"accessToken\", jsonData.accessToken); }",
+                  "  if (jsonData.refreshToken) { pm.environment.set(\"refreshToken\", jsonData.refreshToken); }",
+                  "  if (jsonData.accessTokenExpiresIn) { pm.environment.set(\"accessTokenExpiresIn\", jsonData.accessTokenExpiresIn); }",
+                  "  if (jsonData.refreshTokenExpiresIn) { pm.environment.set(\"refreshTokenExpiresIn\", jsonData.refreshTokenExpiresIn); }",
+                  "  const refreshHeader = pm.response.headers.get(\"X-Refresh-Token\");",
+                  "  if (refreshHeader) { pm.environment.set(\"refreshTokenHeader\", refreshHeader); }",
+                  "  pm.test(\"Tokens actualizados\", function () { pm.expect(pm.environment.get(\"accessToken\")).to.exist; });",
+                  "} else {",
+                  "  pm.test(\"Error al refrescar token\", function () { pm.expect.fail('Respuesta no exitosa'); });",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Refresh-Token",
+                "value": "{{refreshTokenHeader}}",
+                "disabled": true
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"refreshToken\": \"{{refreshToken}}\"\n}"
+            },
+            "url": "{{baseUrl}}{{apiBasePath}}/auth/logout"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 204) {",
+                  "  pm.environment.unset(\"accessToken\");",
+                  "  pm.environment.unset(\"refreshToken\");",
+                  "  pm.environment.unset(\"refreshTokenHeader\");",
+                  "  pm.test(\"Sesión cerrada\", function () { pm.expect(pm.environment.get(\"accessToken\")).to.not.exist; });",
+                  "} else {",
+                  "  pm.test(\"Cerrar sesión\", function () { pm.expect(pm.response.code).to.equal(204); });",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Users",
+      "item": [
+        {
+          "name": "List Users",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}{{apiBasePath}}/users"
+          },
+          "response": []
+        },
+        {
+          "name": "Get User By ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}{{apiBasePath}}/users/{{userId}}"
+          },
+          "response": []
+        },
+        {
+          "name": "Get User By Email",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}{{apiBasePath}}/users/email/{{userEmail}}"
+          },
+          "response": []
+        },
+        {
+          "name": "Create User",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"fullName\": \"{{newUserFullName}}\",\n    \"email\": \"{{newUserEmail}}\",\n    \"password\": \"{{newUserPassword}}\",\n    \"degree\": \"{{newUserDegree}}\",\n    \"yearOfStudy\": {{newUserYearOfStudy}},\n    \"university\": \"{{newUserUniversity}}\",\n    \"roleIds\": {{roleIdsArray}}\n}"
+            },
+            "url": "{{baseUrl}}{{apiBasePath}}/users"
+          },
+          "response": []
+        },
+        {
+          "name": "Signup User",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"fullName\": \"{{newUserFullName}}\",\n    \"email\": \"{{newUserEmail}}\",\n    \"password\": \"{{newUserPassword}}\",\n    \"degree\": \"{{newUserDegree}}\",\n    \"yearOfStudy\": {{newUserYearOfStudy}},\n    \"university\": \"{{newUserUniversity}}\",\n    \"roleIds\": {{roleIdsArray}}\n}"
+            },
+            "url": "{{baseUrl}}{{apiBasePath}}/users/signup"
+          },
+          "response": []
+        },
+        {
+          "name": "Update User",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"fullName\": \"{{updateUserFullName}}\",\n    \"password\": \"{{newUserPassword}}\",\n    \"degree\": \"{{newUserDegree}}\",\n    \"yearOfStudy\": {{newUserYearOfStudy}},\n    \"university\": \"{{newUserUniversity}}\",\n    \"roleIds\": {{roleIdsArray}}\n}"
+            },
+            "url": "{{baseUrl}}{{apiBasePath}}/users/{{userId}}"
+          },
+          "response": []
+        },
+        {
+          "name": "Patch User",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"id\": \"{{userId}}\",\n    \"fullName\": \"{{updateUserFullName}}\",\n    \"email\": \"{{newUserEmail}}\",\n    \"degree\": \"{{newUserDegree}}\",\n    \"yearOfStudy\": {{newUserYearOfStudy}},\n    \"university\": \"{{newUserUniversity}}\",\n    \"roleIds\": {{roleIdsArray}}\n}"
+            },
+            "url": "{{baseUrl}}{{apiBasePath}}/users/{{userId}}"
+          },
+          "response": []
+        },
+        {
+          "name": "Delete User",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}{{apiBasePath}}/users/{{userId}}"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Subjects",
+      "item": [
+        {
+          "name": "List Subjects",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}{{apiBasePath}}/subjects"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Subject By ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}{{apiBasePath}}/subjects/{{subjectId}}"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Subjects By User",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}{{apiBasePath}}/subjects/user/{{userId}}"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Subjects By User And Period",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}{{apiBasePath}}/subjects/user/{{userId}}/period/{{periodId}}"
+          },
+          "response": []
+        },
+        {
+          "name": "Create Subject",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"name\": \"{{subjectName}}\",\n    \"code\": \"{{subjectCode}}\",\n    \"professor\": \"{{subjectProfessor}}\",\n    \"credits\": {{subjectCredits}},\n    \"weeklyHours\": {{subjectWeeklyHours}},\n    \"startDate\": \"{{subjectStartDate}}\",\n    \"endDate\": \"{{subjectEndDate}}\",\n    \"userId\": \"{{userId}}\",\n    \"periodId\": \"{{periodId}}\"\n}"
+            },
+            "url": "{{baseUrl}}{{apiBasePath}}/subjects"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Subject",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"name\": \"{{subjectName}}\",\n    \"code\": \"{{subjectCode}}\",\n    \"professor\": \"{{subjectProfessor}}\",\n    \"credits\": {{subjectCredits}},\n    \"weeklyHours\": {{subjectWeeklyHours}},\n    \"startDate\": \"{{subjectStartDate}}\",\n    \"endDate\": \"{{subjectEndDate}}\"\n}"
+            },
+            "url": "{{baseUrl}}{{apiBasePath}}/subjects/{{subjectId}}"
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Subject",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}{{apiBasePath}}/subjects/{{subjectId}}"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Tasks",
+      "item": [
+        {
+          "name": "List Tasks",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}{{apiBasePath}}/tasks"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Task By ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}{{apiBasePath}}/tasks/{{taskId}}"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Tasks By User",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}{{apiBasePath}}/tasks/user/{{userId}}"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Tasks By User And Status",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}{{apiBasePath}}/tasks/user/{{userId}}/status/{{taskStatus}}"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Tasks By Subject",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}{{apiBasePath}}/tasks/subject/{{subjectId}}"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Tasks By User And Subject",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}{{apiBasePath}}/tasks/user/{{userId}}/subject/{{subjectId}}"
+          },
+          "response": []
+        },
+        {
+          "name": "Create Task",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"title\": \"{{taskTitle}}\",\n    \"description\": \"{{taskDescription}}\",\n    \"priority\": {{taskPriority}},\n    \"deadline\": \"{{taskDeadline}}\",\n    \"status\": \"{{taskStatus}}\",\n    \"userId\": \"{{userId}}\",\n    \"subjectId\": \"{{subjectId}}\"\n}"
+            },
+            "url": "{{baseUrl}}{{apiBasePath}}/tasks"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Task",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"title\": \"{{taskTitle}}\",\n    \"description\": \"{{taskDescription}}\",\n    \"priority\": {{taskPriority}},\n    \"deadline\": \"{{taskDeadline}}\",\n    \"status\": \"{{taskStatus}}\",\n    \"userId\": \"{{userId}}\",\n    \"subjectId\": \"{{subjectId}}\"\n}"
+            },
+            "url": "{{baseUrl}}{{apiBasePath}}/tasks/{{taskId}}"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Task Status",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"status\": \"{{taskStatus}}\"\n}"
+            },
+            "url": "{{baseUrl}}{{apiBasePath}}/tasks/{{taskId}}/status"
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Task",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}{{apiBasePath}}/tasks/{{taskId}}"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Study Blocks",
+      "item": [
+        {
+          "name": "List Study Blocks",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}{{apiBasePath}}/study-blocks"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Study Block By ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}{{apiBasePath}}/study-blocks/{{studyBlockId}}"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Study Blocks By User",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}{{apiBasePath}}/study-blocks/user/{{userId}}"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Study Blocks By User And Status",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}{{apiBasePath}}/study-blocks/user/{{userId}}/status/{{studyBlockStatus}}"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Study Blocks By Subject",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}{{apiBasePath}}/study-blocks/subject/{{subjectId}}"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Study Blocks By User And Range",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}{{apiBasePath}}/study-blocks/user/{{userId}}/range?start={{rangeStart}}&end={{rangeEnd}}"
+          },
+          "response": []
+        },
+        {
+          "name": "Create Study Block",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"startTime\": \"{{studyBlockStartTime}}\",\n    \"endTime\": \"{{studyBlockEndTime}}\",\n    \"priority\": {{studyBlockPriority}},\n    \"status\": \"{{studyBlockStatus}}\",\n    \"userId\": \"{{userId}}\",\n    \"subjectId\": \"{{subjectId}}\",\n    \"taskId\": \"{{studyBlockTaskId}}\"\n}"
+            },
+            "url": "{{baseUrl}}{{apiBasePath}}/study-blocks"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Study Block",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"startTime\": \"{{studyBlockStartTime}}\",\n    \"endTime\": \"{{studyBlockEndTime}}\",\n    \"priority\": {{studyBlockPriority}},\n    \"status\": \"{{studyBlockStatus}}\",\n    \"taskId\": \"{{studyBlockTaskId}}\"\n}"
+            },
+            "url": "{{baseUrl}}{{apiBasePath}}/study-blocks/{{studyBlockId}}"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Study Block Status",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"status\": \"{{studyBlockStatus}}\"\n}"
+            },
+            "url": "{{baseUrl}}{{apiBasePath}}/study-blocks/{{studyBlockId}}/status"
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Study Block",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}{{apiBasePath}}/study-blocks/{{studyBlockId}}"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Weekly Availability",
+      "item": [
+        {
+          "name": "List Weekly Availability",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}{{apiBasePath}}/availability"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Availability By ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}{{apiBasePath}}/availability/{{weeklyAvailabilityId}}"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Availability By User",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}{{apiBasePath}}/availability/user/{{userId}}"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Availability By User And Day",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}{{apiBasePath}}/availability/user/{{userId}}/day/{{weeklyDayOfWeek}}"
+          },
+          "response": []
+        },
+        {
+          "name": "Create Availability",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"dayOfWeek\": \"{{weeklyDayOfWeek}}\",\n    \"startTime\": \"{{weeklyStartTime}}\",\n    \"endTime\": \"{{weeklyEndTime}}\",\n    \"userId\": \"{{userId}}\"\n}"
+            },
+            "url": "{{baseUrl}}{{apiBasePath}}/availability"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Availability",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"dayOfWeek\": \"{{weeklyDayOfWeek}}\",\n    \"startTime\": \"{{weeklyStartTime}}\",\n    \"endTime\": \"{{weeklyEndTime}}\"\n}"
+            },
+            "url": "{{baseUrl}}{{apiBasePath}}/availability/{{weeklyAvailabilityId}}"
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Availability",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}{{apiBasePath}}/availability/{{weeklyAvailabilityId}}"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Calendar Events",
+      "item": [
+        {
+          "name": "List Calendar Events",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}{{apiBasePath}}/calendar"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Calendar Event By ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}{{apiBasePath}}/calendar/{{calendarEventId}}"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Calendar Event By External ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}{{apiBasePath}}/calendar/external/{{externalEventId}}"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Calendar Event By Study Block",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}{{apiBasePath}}/calendar/study-block/{{studyBlockId}}"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Calendar Events By Provider",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}{{apiBasePath}}/calendar/provider/{{calendarProvider}}"
+          },
+          "response": []
+        },
+        {
+          "name": "Create Calendar Event",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"studyBlockId\": \"{{studyBlockId}}\",\n    \"provider\": \"{{calendarProvider}}\",\n    \"externalEventId\": \"{{externalEventId}}\",\n    \"lastSyncAt\": \"{{calendarLastSyncAt}}\",\n    \"status\": \"{{calendarEventStatus}}\"\n}"
+            },
+            "url": "{{baseUrl}}{{apiBasePath}}/calendar"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Calendar Event",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"externalEventId\": \"{{externalEventId}}\",\n    \"lastSyncAt\": \"{{calendarLastSyncAt}}\",\n    \"status\": \"{{calendarEventStatus}}\"\n}"
+            },
+            "url": "{{baseUrl}}{{apiBasePath}}/calendar/{{calendarEventId}}"
+          },
+          "response": []
+        },
+        {
+          "name": "Sync Calendar Event",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}{{apiBasePath}}/calendar/{{calendarEventId}}/sync"
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Calendar Event",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}{{apiBasePath}}/calendar/{{calendarEventId}}"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Academic Periods",
+      "item": [
+        {
+          "name": "List Periods",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}{{apiBasePath}}/periods"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Period By ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}{{apiBasePath}}/periods/{{academicPeriodId}}"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Period By Name",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}{{apiBasePath}}/periods/name/{{academicPeriodName}}"
+          },
+          "response": []
+        },
+        {
+          "name": "Create Period",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"name\": \"{{academicPeriodName}}\",\n    \"startDate\": \"{{academicPeriodStartDate}}\",\n    \"endDate\": \"{{academicPeriodEndDate}}\"\n}"
+            },
+            "url": "{{baseUrl}}{{apiBasePath}}/periods"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Period",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"name\": \"{{academicPeriodName}}\",\n    \"startDate\": \"{{academicPeriodStartDate}}\",\n    \"endDate\": \"{{academicPeriodEndDate}}\"\n}"
+            },
+            "url": "{{baseUrl}}{{apiBasePath}}/periods/{{academicPeriodId}}"
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Period",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}{{apiBasePath}}/periods/{{academicPeriodId}}"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Security & Roles",
+      "item": [
+        {
+          "name": "Get User Roles",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}{{apiBasePath}}/roles/user/{{userId}}/roles"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Role Privileges",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}{{apiBasePath}}/roles/role/{{roleId}}/privileges"
+          },
+          "response": []
+        },
+        {
+          "name": "Assign Role To User",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}{{apiBasePath}}/roles/user/{{userId}}/role/{{roleId}}"
+          },
+          "response": []
+        },
+        {
+          "name": "Assign Privilege To Role",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}{{apiBasePath}}/roles/role/{{roleId}}/privilege/{{privilegeId}}"
+          },
+          "response": []
+        },
+        {
+          "name": "User Has Privilege",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}{{apiBasePath}}/roles/user/{{userId}}/has-privilege/{{privilegeName}}"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "AI Advisor",
+      "item": [
+        {
+          "name": "Generar Consejo",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"userId\": \"{{aiUserId}}\",\n    \"customMessage\": \"{{aiCustomMessage}}\"\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/ai-advisor/advice"
+          },
+          "response": []
+        },
+        {
+          "name": "Obtener Consejo por Usuario",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/ai-advisor/advice/{{aiUserId}}"
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}

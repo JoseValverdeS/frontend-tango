@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- ⚠️ Debe ir fuera de <application> -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Opcional si usas http:// en dev -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <application
+        android:name=".PAIApp"
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/logo_pai"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/logo_pai_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.PAI"
+        tools:targetApi="31"
+        tools:ignore="UnusedAttribute"
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:usesCleartextTraffic="true">
+
+        <!-- Si tu baseUrl es http (no https) en desarrollo, descomenta: -->
+        <!-- android:usesCleartextTraffic="true" -->
+
+        
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:theme="@style/Theme.PAI">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+
+</manifest>

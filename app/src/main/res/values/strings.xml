@@ -1,0 +1,206 @@
+<resources>
+    <!-- App general -->
+    <string name="app_name">PAI App</string>
+    <string name="back">Volver</string>
+    <string name="save">Guardar</string>
+    <string name="retry">Reintentar</string>
+    <string name="unknown_error">Error desconocido</string>
+
+    <!-- Configuración -->
+    <string name="general">General</string>
+    <string name="security">Seguridad</string>
+    <string name="language">Idioma</string>
+    <string name="my_profile">Mi perfil</string>
+    <string name="edit_personal_information">Editar información personal</string>
+    <string name="contact_us">Contáctanos</string>
+    <string name="send_feedback_or_help">Enviar comentarios o pedir ayuda</string>
+    <string name="change_password">Cambiar contraseña</string>
+    <string name="privacy_policy">Política de privacidad</string>
+    <string name="logout">Cerrar sesión</string>
+    <string name="logging_out">Cerrando sesión...</string>
+    <string name="share_info_text">© 2025 PAI App - Todos los derechos reservados</string>
+
+    <!-- Materias -->
+    <string name="subjects_title">Materias</string>
+    <string name="subjects_admin">Administrador de materias</string>
+    <string name="subject_button">Materia</string>
+    <string name="search_subjects">Buscar materias</string>
+
+    <string name="empty_subjects_title">No hay materias registradas</string>
+    <string name="empty_subjects_message">Agrega una materia para verla aquí</string>
+
+    <string name="subject_code_label">Código:</string>
+    <string name="subject_professor_label">Profesor:</string>
+    <string name="subject_hours_label">Horas semanales:</string>
+
+    <!-- Agregar Materia -->
+    <string name="add_subject">Agregar Materia</string>
+    <string name="subject_name">Nombre de la materia</string>
+    <string name="select_period">Seleccione período</string>
+    <string name="period">Período</string>
+    <string name="no_periods_available">No hay períodos disponibles</string>
+    <string name="hours">Horas</string>
+    <string name="hours_per_week">Horas por semana</string>
+    <string name="professor">Profesor</string>
+    <string name="code">Código</string>
+    <string name="start_date">Fecha inicio</string>
+    <string name="end_date">Fecha fin</string>
+    <string name="fill_required_fields">Complete todos los campos obligatorios</string>
+    <string name="saving_subject">Guardando materia...</string>
+    <string name="select_date">Seleccionar fecha</string>
+
+    <!-- Otros -->
+    <string name="loading">Cargando...</string>
+
+    <!-- Calendario -->
+    <string name="calendar">Calendario</string>
+    <string name="study_time_manager">Administrador de tiempos de estudio</string>
+    <string name="study_time">Tiempo de estudio</string>
+    <string name="add">Agregar</string>
+    <string name="scheduled_times">Tiempos programados</string>
+    <string name="no_study_times_for_day">No hay tiempos de estudio para este día</string>
+    <string name="previous_month">Mes anterior</string>
+    <string name="next_month">Mes siguiente</string>
+    <string name="subject_label">Materia</string>
+    <string name="start">Inicio</string>
+    <string name="end">Fin</string>
+    <string name="priority">Prioridad</string>
+    <string name="status">Estado</string>
+    <string name="unknown_subject">Materia desconocida</string>
+    <string name="unknown">Desconocido</string>
+
+    <!-- add time screen -->
+    <string name="add_study_time_title">Agregar Tiempo de Estudio</string>
+    <string name="select_subject">Seleccione materia</string>
+    <string name="no_subjects_available_go_to_subjects">No hay materias disponibles. Ve a "Materias" para agregar una.</string>
+    <string name="no_subjects_available">No hay materias disponibles</string>
+    <string name="subjects_available_suffix">materia(s) disponibles</string>
+    <string name="select_priority_1_5">Seleccione prioridad (1-5)</string>
+    <string name="select_date_time">Seleccionar fecha/hora</string>
+    <string name="study_time_saved">Tiempo de estudio guardado</string>
+
+    <!-- Tareas -->
+    <string name="add_task">Agregar Tarea</string>
+    <string name="task_title">Título de la tarea</string>
+    <string name="id_short">ID: %1$s...</string>
+    <string name="due_date">Día de entrega</string>
+    <string name="description_note">Descripción / Nota</string>
+    <string name="task_saved_success">Tarea guardada correctamente</string>
+
+    <!-- Lista de tareas -->
+    <string name="task_label">Tareas</string>
+    <string name="task_manager">Administrador de Tareas</string>
+    <string name="search_for_tasks">Buscar tareas</string>
+    <string name="error_prefix">Error: %1$s</string>
+    <string name="no_tasks_registered">No hay tareas registradas</string>
+    <string name="due_prefix">Vence: %1$s</string>
+    <string name="task_without_name">Tarea sin nombre</string>
+    <string name="no_status">Sin estado</string>
+    <string name="no_date">Sin fecha</string>
+
+    <!-- Detalle -->
+    <string name="task_detail">Detalle de tarea</string>
+    <string name="task_without_title">Tarea sin título</string>
+    <string name="description">Descripción</string>
+    <string name="task_without_description">Esta tarea no tiene descripción.</string>
+    <string name="mark_as_pending">Marcar como pendiente</string>
+    <string name="mark_as_completed">Marcar como completada</string>
+    <string name="delete_task">Eliminar tarea</string>
+    <string name="delete">Eliminar</string>
+    <string name="cancel">Cancelar</string>
+    <string name="delete_task_confirmation">¿Seguro que deseas eliminar esta tarea? Esta acción no se puede deshacer.</string>
+    <string name="pending">Pendiente</string>
+    <string name="low">Baja</string>
+    <string name="medium">Media</string>
+    <string name="high">Alta</string>
+    <string name="priority_with_value">Prioridad %1$s</string>
+    <string name="no_task_info_found">No se encontró información para esta tarea</string>
+
+    <!-- Admin -->
+    <string name="user_management">Gestión de Usuarios</string>
+    <string name="manage_users_and_monitor">Administra usuarios y monitorea actividad</string>
+    <string name="total_users">Total Usuarios</string>
+    <string name="actives">Activos</string>
+    <string name="search">Buscar</string>
+    <string name="search_user_placeholder">Buscar por nombre, email o id…</string>
+    <string name="registered_users">Usuarios Registrados</string>
+    <string name="active">Activo</string>
+    <string name="inactive">Inactivo</string>
+    <string name="deactivate">Desactivar</string>
+    <string name="activate">Activar</string>
+
+    <!-- AI tips -->
+    <string name="ai_assistant">IA Asistente</string>
+    <string name="personalized_study_tips">Consejos de Estudio Personalizados</string>
+    <string name="generate_new">Generar Nuevo</string>
+    <string name="customize">Personalizar</string>
+    <string name="generating_personalized_tips">Generando consejos personalizados...</string>
+    <string name="personalized_tip">Consejo Personalizado</string>
+    <string name="your_query">Tu consulta</string>
+    <string name="generated_at">Generado: %1$s</string>
+    <string name="no_tips_available">No hay consejos disponibles</string>
+    <string name="generate_tip">Generar Consejo</string>
+    <string name="custom_message">Mensaje Personalizado</string>
+    <string name="write_your_query">Escribe tu consulta o situación específica para obtener un consejo más personalizado:</string>
+    <string name="your_message">Tu mensaje</string>
+    <string name="custom_message_placeholder">Ej: Necesito recomendaciones para organizar mi semana...</string>
+
+    <!-- Change password -->
+    <string name="password">Contraseña</string>
+    <string name="confirm_password">Confirmar contraseña</string>
+    <string name="show_password">Ver contraseña</string>
+    <string name="confirm">Confirmar</string>
+
+    <!-- Edit user -->
+    <string name="edit">Editar</string>
+    <string name="user_editing">Edición de usuario</string>
+    <string name="full_name">Nombre completo</string>
+    <string name="your_full_name">Tu nombre completo</string>
+    <string name="email">Correo electrónico</string>
+    <string name="email_placeholder">t@universidad.edu</string>
+    <string name="degree">Carrera</string>
+    <string name="degree_placeholder">ej. Ingeniería</string>
+    <string name="year">Año</string>
+    <string name="university">Universidad</string>
+    <string name="university_placeholder">ej. Universidad de Costa Rica</string>
+    <string name="edit_user">Editar Usuario</string>
+
+    <!-- Login -->
+    <string name="app_logo">Logo PAI</string>
+    <string name="welcome_back">Bienvenido de vuelta</string>
+    <string name="login_to_continue">Ingresa a tu cuenta para continuar</string>
+    <string name="create_account">Crear cuenta</string>
+    <string name="app_footer">Plataforma académica integral para estudiantes universitarios\nDesarrollado por Equipo Tango</string>
+    <string name="logging_in">Iniciando sesión...</string>
+    <string name="login">Iniciar sesión</string>
+
+    <!-- Register -->
+    <string name="join_pai">Únete a PAI</string>
+    <string name="create_account_subtitle">Crea tu cuenta y comienza tu journey académico</string>
+    <string name="already_have_account">¿Ya tienes cuenta? Inicia Sesión</string>
+    <string name="accept_terms">Acepto los términos y condiciones y la política de privacidad</string>
+
+    <!-- Home -->
+    <string name="generate">Generar</string>
+    <string name="home">Inicio</string>
+    <string name="subjects">Materias</string>
+    <string name="see_all">Ver todas</string>
+    <string name="tasks">Tareas</string>
+    <string name="ai_assistant_home">Asistente IA</string>
+    <string name="personalized_tips">Consejos personalizados</string>
+    <string name="consult">Consultar</string>
+    <string name="custom_query_title">Consulta Personalizada</string>
+    <string name="custom_query_body">Escribe tu consulta para obtener un consejo más específico:</string>
+    <string name="custom_message_placeholder_home">Ej: Tengo 3 exámenes la próxima semana, ¿cómo me organizo?</string>
+    <string name="duration_label">Duración:</string>
+    <string name="start_label">Inicio:</string>
+    <string name="end_label">Fin:</string>
+    <string name="due_in">Vence en:</string>
+    <string name="ai_error_title">Error al generar consejo</string>
+    <string name="ai_error_body">El servicio de IA no está disponible. Por favor, intenta más tarde.</string>
+    <string name="ai_config_required">Configuración Requerida</string>
+    <string name="ai_config_body">El backend necesita configurar OpenRouter AI.</string>
+    <string name="temp_tip_heading">💡 Consejo temporal:</string>
+    <string name="welcome_hello">¡Hola!</string>
+    <string name="welcome_text">Pulsa "Generar" para recibir consejos personalizados basados en tus tareas.</string>
+</resources>

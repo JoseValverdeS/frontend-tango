@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "664941829847",
+    "project_id": "pai-application",
+    "storage_bucket": "pai-application.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:664941829847:android:7fdd1bda224a5fd24dda92",
+        "android_client_info": {
+          "package_name": "cr.una.example.pai"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC72s-vodJxwbbS9VRQVjr0dmzU0gXwXNs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
